@@ -1,0 +1,10 @@
+{
+  "calibration": {
+    "enabled": false,
+    "image_points": [],
+    "world_points": []
+  },
+  "road_boundary_x": null,
+  "conflict_zone": null,
+  "notes": "Leave calibration, road_boundary_x, and conflict_zone unset until they are measured from the actual fixed camera view. Pixel-space testing is experimental and is not a real-world distance measurement."
+}
