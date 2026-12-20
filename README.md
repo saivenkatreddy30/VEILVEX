@@ -1,150 +1,220 @@
 # VEILVEX
 ### Visibility-Aware Pedestrian–Two-Wheeler Conflict Monitoring
 
+**Hackathon Theme:** Theme 02 – Protecting Two-Wheeler Riders & Pedestrians  
 **Team:** AiSyn  
-**Institution:** SRM Institute of Science and Technology, Kattankulathur  
-**Project Theme:** Theme 02 – Protecting Two-Wheeler Riders & Pedestrians
+**Institution:** SRM Institute of Science and Technology, Kattankulathur
 
 ---
 
-## Overview
+## 1. Problem Statement
 
-VEILVEX is a computer-vision-based road-safety prototype designed to monitor potential conflicts between pedestrians and two-wheelers near hazardous road areas.
+Pedestrians and two-wheeler riders are particularly vulnerable road users in Indian traffic environments. Roadside bus stops, roadside parking, and obstructed road visibility can create dangerous interactions between pedestrians and approaching motorcycles.
 
-The system integrates object detection, multi-object tracking, motion analysis, pedestrian emergence detection, trajectory and occupancy prediction, visibility assessment, and safety-warning generation.
+A pedestrian emerging from behind a stationary vehicle may enter the path of an approaching two-wheeler. These situations are difficult to anticipate because the vehicle can obstruct the rider's view of the pedestrian.
 
-Its objective is to identify potentially dangerous pedestrian–two-wheeler interactions and generate warnings based on their movement and surrounding visibility conditions.
+VEILVEX aims to identify potential pedestrian–two-wheeler conflicts by analysing object movement, trajectories, visibility conditions, and spatial interactions in video footage.
 
-## Problem Statement
+## 2. Proposed Solution
 
-Pedestrians and two-wheeler riders are among the most vulnerable road users in India. Limited visibility, roadside obstructions, unpredictable pedestrian movement, and vehicle overtaking can create dangerous situations.
+VEILVEX is a computer-vision-based monitoring prototype designed to detect pedestrians and two-wheelers, track their movement, and analyse potential collision scenarios.
 
-VEILVEX aims to address this challenge through computer vision and motion-based conflict monitoring.
+The system combines:
 
-## Key Features
+- **Object Detection:** YOLO11n identifies relevant road users.
+- **Object Tracking:** ByteTrack maintains object identities across video frames.
+- **Movement Analysis:** Tracks object positions, movement direction, and estimated velocity.
+- **Pedestrian Emergence Analysis:** Analyses pedestrian movement into potentially hazardous areas.
+- **Trajectory Prediction:** Estimates future movement based on observed trajectories.
+- **Conflict Analysis:** Evaluates potential spatial and temporal overlap between pedestrians and two-wheelers.
+- **Visibility Assessment:** Evaluates video and visibility conditions that may affect reliable detection.
+- **Safety Warnings:** Generates warning states based on the available observations and analysis.
 
-- **Object Detection:** Identifies pedestrians and two-wheelers in video frames.
-- **Multi-Object Tracking:** Maintains object identities across consecutive frames.
-- **Motion Analysis:** Estimates object movement, speed, and direction.
-- **Pedestrian Emergence Monitoring:** Monitors pedestrian movement and emergence into potentially hazardous areas.
-- **Conflict-Zone Analysis:** Evaluates spatial relationships between road users and defined conflict zones.
-- **Trajectory and Occupancy Prediction:** Analyses movement patterns to estimate potential spatial and temporal conflicts.
-- **Visibility Assessment:** Evaluates image quality and visibility conditions.
-- **Safety Warning Generation:** Produces warning states based on available detection, motion, and visibility information.
+The goal is to move beyond simple object detection and towards understanding interactions between vulnerable road users.
 
-## System Architecture
+## 3. System Architecture
 
-| Module | Responsibility |
+The project is organised into modular components:
+
+| Component | Responsibility |
 |---|---|
-| `config/` | Configuration settings |
 | `detection/` | Object detection and tracking |
-| `geometry/` | Camera calibration and conflict-zone geometry |
-| `integration/` | Integrated processing engine |
-| `motion/` | Motion and trajectory analysis |
-| `pedestrian/` | Pedestrian emergence monitoring |
-| `prediction/` | Conflict and occupancy prediction |
-| `safety_warnings/` | Safety warning logic |
+| `motion/` | Movement and trajectory analysis |
+| `pedestrian/` | Pedestrian movement and emergence analysis |
+| `prediction/` | Future movement estimation |
+| `geometry/` | Spatial and geometric calculations |
 | `visibility/` | Visibility and image-quality assessment |
-| `warnings/` | Warning generation |
-| `tools/` | Configuration and selection utilities |
+| `safety_warnings/` | Safety warning analysis |
+| `warnings/` | Warning generation and handling |
+| `integration/` | Integration of system components |
+| `tools/` | Supporting utilities |
+| `config/` | Configuration files |
 
-## Technology Stack
+The main application entry point is `app.py`.
 
-- Python
-- Computer Vision
-- YOLO-based Object Detection
-- ByteTrack-based Multi-Object Tracking
-- OpenCV
-- Streamlit
-- Motion and Trajectory Analysis
-- Geometric and Perspective-Based Analysis
+## 4. How It Works
 
-## Demo Video
+1. **Video Input:** The system receives road-scene video footage.
+2. **Detection:** YOLO11n detects pedestrians and two-wheelers.
+3. **Tracking:** ByteTrack maintains object identities across frames.
+4. **Movement Analysis:** The system analyses tracked positions and movement patterns.
+5. **Pedestrian Emergence:** Pedestrian movement into potentially dangerous areas is examined.
+6. **Trajectory Analysis:** The system estimates future movement using available tracking information.
+7. **Conflict Assessment:** Potential interactions are evaluated using spatial and temporal information.
+8. **Visibility Assessment:** Image quality and visibility conditions are considered when interpreting results.
+9. **Warning Generation:** The system produces warning states based on the available evidence.
 
-**Watch the VEILVEX prototype demonstration:**
+## 5. Technology Stack
 
-[▶ WATCH VEILVEX – PROJECT DEMONSTRATION (MP4)](https://drive.google.com/file/d/1v6knUJOdGvpoLHZD78XKo1vs8G0tYoM_/view?usp=sharing)
+- **Programming Language:** Python
+- **Computer Vision:** OpenCV
+- **Object Detection:** Ultralytics YOLO11n
+- **Object Tracking:** ByteTrack
+- **Numerical Processing:** NumPy
+- **Video Processing:** OpenCV and FFmpeg
 
-The demonstration presents the prototype processing a sample road video and showcases its computer-vision pipeline, tracking, visibility assessment, and warning outputs.
+## 6. Repository Structure
 
-## Prototype Results
+```text
+VEILVEX/
+│
+├── app.py
+├── app_backup.py
+├── README.md
+├── README_PHASE1.txt
+├── requirements.txt
+├── yolo11n.pt
+│
+├── config/
+├── detection/
+├── geometry/
+├── integration/
+├── motion/
+├── pedestrian/
+├── prediction/
+├── safety_warnings/
+├── tools/
+├── visibility/
+└── warnings/
+```
 
-The prototype was tested using a sample road video.
+The YOLO11n model weights are included in the repository root alongside `app.py`.
 
-| Metric | Result |
-|---|---:|
-| Total frames processed | 588 / 588 |
-| Unique tracked IDs | 274 |
-| Processing speed | 2.27 FPS |
+## 7. Installation and Setup
 
-**Result interpretation:** These values represent the recorded processing results from the tested video. They are not real-world detection accuracy, crash prediction accuracy, or safety-effectiveness measurements.
+### Prerequisites
 
-The tested video also contained degraded visibility conditions. The system accounts for visibility limitations when generating warning states. Insufficient detection information is not treated as a confirmed conflict.
+- Python installed on your system
+- Git
+- A webcam or compatible video input
+- A computer capable of running YOLO11n
+- NVIDIA GPU support is recommended for faster inference, but actual performance depends on the hardware and configuration.
 
-## Installation and Setup
-
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/saivenkatreddy30/VEILVEX.git
 cd VEILVEX
 ```
 
-### 2. Create a Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the Environment
+Activate it:
 
-Windows:
-
+**Windows**
 ```bash
 venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+**Linux/macOS**
+```bash
+source venv/bin/activate
+```
+
+### Step 3: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Run the Application
+### Step 4: Verify Model Placement
 
-```bash
-streamlit run app.py
+Ensure that `yolo11n.pt` is present in the project root directory, in the same directory as `app.py`.
+
+```text
+VEILVEX/
+├── app.py
+├── yolo11n.pt
+└── requirements.txt
 ```
 
-**Setup note:** Ensure that the required model weights, input videos, and configuration files are available in their expected locations before running the application. Refer to the source code for model filenames and paths.
+The application loads the model from this location.
 
-## Limitations
+### Step 5: Run the Application
 
-- Processing currently operates at approximately 2.27 FPS on the recorded test configuration and is not demonstrated as a real-time deployment.
-- Image-pixel coordinates are used where calibrated real-world coordinates are unavailable.
-- Detection and tracking performance can be affected by lighting, blur, occlusion, camera placement, and image quality.
-- Limited visibility can result in insufficient information for conflict analysis.
-- The prototype has not been validated as a deployed road-safety system.
+```bash
+python app.py
+```
 
-## Future Improvements
+Follow the application's input and configuration requirements when selecting video or camera input.
 
-- Improve processing speed and real-time performance.
-- Enhance detection and tracking under poor visibility.
+## 8. Testing and Observations
+
+The integrated prototype was evaluated using road-scene video footage.
+
+Observed processing results from one test run:
+
+- Total frames processed: **588**
+- Unique tracked IDs: **274**
+- Video processing completed for all 588 frames.
+- An integrated output video was generated.
+
+The system also produced visibility-related warning states during testing.
+
+One observed conflict-analysis result was `INSUFFICIENT_DATA` when both a pedestrian track and a motorcycle track were not simultaneously available.
+
+These observations demonstrate the importance of considering detection availability and visibility conditions when interpreting potential conflicts.
+
+*These figures represent a particular test run, not a general accuracy or performance benchmark.*
+
+## 9. Limitations and Future Improvements
+
+### Current Limitations
+
+- Detection reliability can decrease in poor lighting, rain, and low-quality video.
+- Occlusion can prevent continuous tracking of pedestrians and two-wheelers.
+- Conflict analysis requires sufficient observations of the relevant road users.
+- Pixel-based movement estimates can be affected by camera perspective.
+- Real-world deployment requires additional calibration and field testing.
+- Warning reliability has not yet been established through large-scale real-world validation.
+
+### Future Improvements
+
 - Improve camera calibration and real-world distance estimation.
-- Expand testing across different road environments and weather conditions.
-- Evaluate prediction performance using larger, annotated datasets.
+- Enhance trajectory and time-to-intersection prediction.
+- Evaluate performance under night-time, rainy, and low-visibility conditions.
+- Improve handling of occlusion and interrupted tracking.
+- Integrate roadside visual or audible warning systems.
+- Conduct larger-scale testing using diverse Indian road scenarios.
 
-## Team AiSyn
+## 10. Demo
 
-- Yeddula Sai Venkata Reddy
-- Siranjeevi MR
-- Simon Paul R
-- Sujayanth S S
+**Project Demo Video:**  
+[Watch VEILVEX Demo](https://drive.google.com/file/d/1v6knUJOdGvpoLHZD78XKo1vs8G0tYoM_/view?usp=sharing)
 
+## 11. Team
+
+**Team Name:** AiSyn  
 **Institution:** SRM Institute of Science and Technology, Kattankulathur
+
+## 12. Project Repository
+
+[GitHub – VEILVEX](https://github.com/saivenkatreddy30/VEILVEX)
 
 ---
 
-*VEILVEX – Visibility-Aware Pedestrian–Two-Wheeler Conflict Monitoring.*
-
-*A computer-vision prototype developed for Theme 02: Protecting Two-Wheeler Riders & Pedestrians.*
+**VEILVEX – Making road interactions more visible, predictable, and safer for vulnerable road users.**
